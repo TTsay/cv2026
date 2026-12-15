@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>蔡存孝 (Roy Tsay) | 個人履歷表</title>
+    <meta name="description" content="蔡存孝 (Roy Tsay) - 亞洲大學經營管理學系副教授。專注於人工智慧與數據科學應用、地下水文與農業水資源研究，以及雙語/全英語 (EMI) 資訊科技教學。">
+
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#1e3a5f',
+                            light: '#2b4c7e',
+                            dark: '#142842',
+                        },
+                        skyaccent: {
+                            DEFAULT: '#0284c7',
+                            light: '#38bdf8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles & Print Media Queries -->
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Offset anchor scroll for sticky navbar */
+        section[id] {
+            scroll-margin-top: 5.5rem;
+        }
+
+        /* Print / Export PDF Styles */
+        @media print {
+            @page {
+                margin: 1.2cm;
+                size: A4 portrait;
+            }
+
+            html, body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 10.5pt !important;
+                line-height: 1.5 !important;
+            }
+
+            /* Force light mode colors even if user is in dark mode */
+            .dark body,
+            .dark * {
+                background-color: transparent !important;
+                color: #0f172a !important;
+                border-color: #cbd5e1 !important;
+                box-shadow: none !important;
+            }
+
+            /* Hide non-printable UI elements */
+            header,
+            nav,
+            #mobile-menu,
+            .no-print,
+            footer a[href="#top"] {
+                display: none !important;
+            }
+
+            /* Optimize layout spacing for print */
+            main {
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                max-width: 100% !important;
+            }
+
+            section {
+                padding-top: 0.75rem !important;
+                padding-bottom: 0.75rem !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .print-card {
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+                background: #ffffff !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+
+            .print-badge {
+                border: 1px solid #94a3b8 !important;
+                background: #f8fafc !important;
+                color: #0f172a !important;
+            }
+
+            /* Ensure links are legible */
+            a {
+                text-decoration: none !important;
+                color: #1e3a5f !important;
+            }
+
+            /* Adjust grid columns for A4 width */
+            .print-grid-3 {
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 0.75rem !important;
+            }
+
+            .print-grid-2 {
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 0.75rem !important;
+            }
+        }
+    </style>
+
+    <!-- Prevent Flash of Unstyled Theme (FOUC) -->
+    <script>
+        (function () {
+            try {
+                const savedTheme = localStorage.getItem('theme');
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch (e) {
+                console.error('Theme initialization error:', e);
+            }
+        })();
+    </script>
+</head>
+<body id="top" class="bg-[#f8fafc] text-[#0f172a] dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 selection:bg-sky-200 dark:selection:bg-sky-800">
+
+    <!-- ==================== Sticky Top Navigation Bar ==================== -->
+    <header class="sticky top-0 z-50 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300 no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Name -->
+                <a href="#top" class="flex items-center space-x-2 text-lg font-bold tracking-tight text-navy dark:text-white hover:opacity-85 transition-opacity">
+                    <span>蔡存孝</span>
+                    <span class="text-slate-300 dark:text-slate-600 font-light">|</span>
+                    <span class="text-skyaccent dark:text-sky-400 font-semibold">Roy Tsay</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#about" class="hover:text-navy dark:hover:text-sky-400 transition-colors">關於我</a>
+                    <a href="#experience" class="hover:text-navy dark:hover:text-sky-400 transition-colors">學經歷</a>
+                    <a href="#research" class="hover:text-navy dark:hover:text-sky-400 transition-colors">研究領域</a>
+                    <a href="#teaching" class="hover:text-navy dark:hover:text-sky-400 transition-colors">教學課程</a>
+                    <a href="#skills" class="hover:text-navy dark:hover:text-sky-400 transition-colors">技術專長</a>
+                </nav>
+
+                <!-- Action Buttons (Theme Toggle & Print/PDF) -->
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <!-- Dark/Light Mode Toggle -->
+                    <button id="theme-toggle" type="button" aria-label="切換深色/淺色模式"
+                        class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="sun-icon" class="hidden w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                        </svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="moon-icon" class="hidden w-5 h-5 text-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                        </svg>
+                    </button>
+
+                    <!-- Print / Export PDF Button -->
+                    <button id="print-btn" type="button"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-white bg-navy hover:bg-navy-light dark:bg-skyaccent dark:hover:bg-sky-500 rounded-lg shadow-sm transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        <span class="hidden sm:inline">列印 / 匯出 PDF</span>
+                        <span class="sm:hidden">PDF</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" type="button" aria-label="開啟選單"
+                        class="md:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1">
+            <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">關於我</a>
+            <a href="#experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">學經歷</a>
+            <a href="#research" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">研究領域</a>
+            <a href="#teaching" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">教學課程</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">技術專長</a>
+        </div>
+    </header>
+
+    <!-- ==================== Main Content Container ==================== -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+
+        <!-- ==================== 1. Hero Section ==================== -->
+        <section class="relative bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200/80 dark:border-slate-800 print-card overflow-hidden">
+            <!-- Subtle decorative top accent bar -->
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-navy via-skyaccent to-sky-400 no-print"></div>
+
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div class="space-y-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 text-xs font-semibold tracking-wider uppercase rounded-full bg-sky-50 text-skyaccent dark:bg-sky-900/40 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800 mb-3 print-badge">
+                            Academic & Technical Profile
+                        </span>
+                        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-navy dark:text-white">
+                            蔡存孝 <span class="text-xl sm:text-2xl font-medium text-slate-500 dark:text-slate-400 ml-1">(Roy Tsay)</span>
+                        </h1>
+                        <p class="mt-2 text-lg sm:text-xl font-semibold text-skyaccent dark:text-sky-400">
+                            亞洲大學 經營管理學系 副教授
+                        </p>
+                    </div>
+
+                    <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed max-w-3xl">
+                        專注於人工智慧與數據科學應用、地下水文與農業水資源研究，以及雙語 / 全英語 (EMI) 資訊科技教學。
+                    </p>
+
+                    <!-- Quick Info Chips & Contact Links -->
+                    <!-- TODO: 請在此處替換為您個人的真實聯絡信箱、GitHub 帳號與 Google Scholar 網址 -->
+                    <div class="flex flex-wrap items-center gap-2.5 pt-2 text-sm">
+                        <!-- Location -->
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700 print-badge">
+                            <svg class="w-4 h-4 text-skyaccent dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span>台灣・台中市 (Taichung, Taiwan)</span>
+                        </span>
+
+                        <!-- Email Link (TODO: 修改 mailto 與顯示文字) -->
+                        <a href="mailto:roytsay@example.com"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 hover:text-skyaccent dark:hover:bg-sky-900/40 dark:hover:text-sky-300 border border-slate-200/60 dark:border-slate-700 transition-colors print-badge">
+                            <svg class="w-4 h-4 text-skyaccent dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>roytsay@example.com</span>
+                        </a>
+
+                        <!-- GitHub Link (TODO: 修改為您的 GitHub 網址) -->
+                        <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 hover:text-skyaccent dark:hover:bg-sky-900/40 dark:hover:text-sky-300 border border-slate-200/60 dark:border-slate-700 transition-colors print-badge">
+                            <svg class="w-4 h-4 text-navy dark:text-slate-200 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                            </svg>
+                            <span>github.com/your-username</span>
+                        </a>
+
+                        <!-- Google Scholar Link (TODO: 修改為您的 Google Scholar 個人頁面網址) -->
+                        <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-sky-50 hover:text-skyaccent dark:hover:bg-sky-900/40 dark:hover:text-sky-300 border border-slate-200/60 dark:border-slate-700 transition-colors print-badge">
+                            <svg class="w-4 h-4 text-skyaccent dark:text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path>
+                            </svg>
+                            <span>Google Scholar</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 關於我 (About) ==================== -->
+        <section id="about" class="space-y-4">
+            <div class="flex items-center gap-3">
+                <h2 class="text-2xl font-bold text-navy dark:text-white tracking-tight">關於我</h2>
+                <span class="text-sm font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">About</span>
+                <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-7 shadow-sm border border-slate-200/80 dark:border-slate-800 print-card">
+                <p class="text-slate-700 dark:text-slate-300 leading-relaxed text-base">
+                    擁有超過 <strong class="text-navy dark:text-sky-300 font-semibold">26 年大專院校教學經驗</strong>與 <strong class="text-navy dark:text-sky-300 font-semibold">5 年產業界實務背景</strong>，長期深耕跨領域研究與實作導向教學。研究涵蓋水文地質模擬、農業水資源管理與機器學習演算法應用；在教學上致力於推動雙語及全英語 (EMI) 課程，引導國內外學生建立扎實的程式設計、數據分析與批判性 AI 應用能力。
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 學經歷 (Experience & Education) ==================== -->
+        <section id="experience" class="space-y-6">
+            <div class="flex items-center gap-3">
+                <h2 class="text-2xl font-bold text-navy dark:text-white tracking-tight">學經歷</h2>
+                <span class="text-sm font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Experience & Education</span>
+                <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Professional Experience Timeline (Left / Main) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-skyaccent dark:text-sky-400 mb-4">
+                        工作經歷 (Experience)
+                    </h3>
+                    <div class="relative border-l-2 border-slate-200 dark:border-slate-800 pl-6 space-y-8 ml-2">
+                        <!-- Item 1 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-navy dark:bg-sky-400 ring-4 ring-[#f8fafc] dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                <h4 class="text-lg font-bold text-slate-900 dark:text-white">亞洲大學 經營管理學系｜副教授</h4>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-50 text-skyaccent dark:bg-sky-900/40 dark:text-sky-300 print-badge">2013 – 至今</span>
+                            </div>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                負責人工智慧、智慧科技與數位行銷等雙語及全英語課程教學，指導專題與論文口試，並主持水資源與數據分析相關研究計畫。
+                            </p>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-[#f8fafc] dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                <h4 class="text-lg font-bold text-slate-900 dark:text-white">僑光科技大學｜專任教職</h4>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 print-badge">1999 – 2013</span>
+                            </div>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                累積豐富的大學部教學、課程規劃與學術輔導經驗。
+                            </p>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-[#f8fafc] dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                <h4 class="text-lg font-bold text-slate-900 dark:text-white">產業界研發與實務經歷｜工程師 / 研究員</h4>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300 print-badge">累計 5 年</span>
+                            </div>
+                            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                分別於大學畢業後 (1 年) 及博士畢業後 (4 年) 投入產業實務，奠定系統開發與問題解決基礎。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Education Timeline (Right) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-skyaccent dark:text-sky-400 mb-4">
+                        學歷 (Education)
+                    </h3>
+                    <!-- TODO: 請將下方博士與學士學位的「畢業學校與系所」替換為您的實際學歷資訊 -->
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 space-y-6 print-card">
+                        <!-- Ph.D. -->
+                        <div class="relative pl-4 border-l-2 border-navy dark:border-sky-400">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="text-base font-bold text-slate-900 dark:text-white">博士學位 (Ph.D.)</h4>
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">1995 – 1998</span>
+                            </div>
+                            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                                <!-- TODO: 替換為博士畢業學校與系所 -->
+                                （請替換為畢業學校與系所）
+                            </p>
+                        </div>
+
+                        <hr class="border-slate-100 dark:border-slate-800">
+
+                        <!-- B.S. -->
+                        <div class="relative pl-4 border-l-2 border-slate-300 dark:border-slate-700">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="text-base font-bold text-slate-900 dark:text-white">學士學位 (B.S.)</h4>
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">1987 – 1988</span>
+                            </div>
+                            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                                <!-- TODO: 替換為學士畢業學校與系所 -->
+                                （請替換為畢業學校與系所）
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 研究領域與代表成果 (Research & Projects) ==================== -->
+        <section id="research" class="space-y-6">
+            <div class="flex items-center gap-3">
+                <h2 class="text-2xl font-bold text-navy dark:text-white tracking-tight">研究領域與代表成果</h2>
+                <span class="text-sm font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Research & Projects</span>
+                <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 print-grid-3">
+                <!-- Card 1 -->
+                <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 dark:border-slate-800 hover:border-skyaccent/50 dark:hover:border-sky-500/50 transition-all flex flex-col print-card">
+                    <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-900/40 text-skyaccent dark:text-sky-400 flex items-center justify-center mb-4 no-print">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white mb-2">
+                        地下水文與乾旱指標分析
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+                        研究桃園中壢台地地下水動態趨勢，應用標準化地下水位指標 (SGI)、SDAT 乾旱分析工具與未飽和土壤水分傳輸模擬 (Richards' Equation)。
+                    </p>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 dark:border-slate-800 hover:border-skyaccent/50 dark:hover:border-sky-500/50 transition-all flex flex-col print-card">
+                    <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-900/40 text-skyaccent dark:text-sky-400 flex items-center justify-center mb-4 no-print">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white mb-2">
+                        農業水資源與政府研究計畫
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+                        長期參與農田水利署及農工中心相關研究計畫（如小農科計畫），結合實測數據與統計模型提供水資源管理決策支援。
+                    </p>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="group bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm hover:shadow-md border border-slate-200/80 dark:border-slate-800 hover:border-skyaccent/50 dark:hover:border-sky-500/50 transition-all flex flex-col print-card">
+                    <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-900/40 text-skyaccent dark:text-sky-400 flex items-center justify-center mb-4 no-print">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-navy dark:text-white mb-2">
+                        人工智慧、機器學習與地端 LLM 系統
+                    </h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+                        開發基於 Python 與地端大型語言模型 (Ollama / RAG) 的混合雲知識庫、AI 文本偵測與教學輔助系統。
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 教學課程 (Teaching & EMI Courses) ==================== -->
+        <section id="teaching" class="space-y-6">
+            <div class="flex items-center gap-3">
+                <h2 class="text-2xl font-bold text-navy dark:text-white tracking-tight">教學課程</h2>
+                <span class="text-sm font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Teaching & EMI Courses</span>
+                <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 print-grid-2">
+                <!-- Course 1 -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3 print-card">
+                    <div>
+                        <h3 class="text-base font-bold text-navy dark:text-white">人工智慧與管理</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">AI and Management</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-sky-50 text-skyaccent dark:bg-sky-900/40 dark:text-sky-300 print-badge">EMI</span>
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 print-badge">雙語</span>
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3 print-card">
+                    <div>
+                        <h3 class="text-base font-bold text-navy dark:text-white">智慧科技技術專題</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Special Topics in Smart Technology</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-sky-50 text-skyaccent dark:bg-sky-900/40 dark:text-sky-300 print-badge">EMI</span>
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 print-badge">實作</span>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3 print-card">
+                    <div>
+                        <h3 class="text-base font-bold text-navy dark:text-white">數位內容行銷</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Digital Content Marketing</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 print-badge">雙語</span>
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 print-badge">實作</span>
+                    </div>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3 print-card">
+                    <div>
+                        <h3 class="text-base font-bold text-navy dark:text-white">商業軟體與智慧應用</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Business Software and Smart Applications</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 print-badge">雙語</span>
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 print-badge">實作</span>
+                    </div>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-3 md:col-span-2 print-card">
+                    <div>
+                        <h3 class="text-base font-bold text-navy dark:text-white">程式設計與智慧應用</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Programming & Smart Applications - App Inventor 2</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-sky-50 text-skyaccent dark:bg-sky-900/40 dark:text-sky-300 print-badge">EMI</span>
+                        <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 print-badge">實作</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. 技術專長 (Technical Skills) ==================== -->
+        <section id="skills" class="space-y-6">
+            <div class="flex items-center gap-3">
+                <h2 class="text-2xl font-bold text-navy dark:text-white tracking-tight">技術專長</h2>
+                <span class="text-sm font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Technical Skills</span>
+                <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 print-grid-2">
+                <!-- Category 1: AI & Data Science -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 print-card">
+                    <h3 class="text-base font-bold text-navy dark:text-sky-300 mb-3.5">AI 與數據科學</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">Python</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">PyTorch</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">scikit-learn</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">pandas</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">NumPy</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">Matplotlib</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">FastAPI</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">ChromaDB</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Local LLM & System Architecture -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 print-card">
+                    <h3 class="text-base font-bold text-navy dark:text-sky-300 mb-3.5">地端 LLM 與系統架構</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">Ollama</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">Open WebUI</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">Docker</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">RAG</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">Ubuntu Linux</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">Git / GitHub</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Full-Stack Web & Database -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 print-card">
+                    <h3 class="text-base font-bold text-navy dark:text-sky-300 mb-3.5">全端網頁與資料庫</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">HTML5 / CSS3</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">JavaScript</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">Node.js</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">Express</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">PostgreSQL</span>
+                    </div>
+                </div>
+
+                <!-- Category 4: Hydrology & Spatial Information -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200/80 dark:border-slate-800 print-card">
+                    <h3 class="text-base font-bold text-navy dark:text-sky-300 mb-3.5">水文與空間資訊</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">QGIS</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">Groundwater Modeling System (GMS)</span>
+                        <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700 print-badge">SGI / SDAT</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 7. Footer ==================== -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 transition-colors duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500 dark:text-slate-400">
+            <p>&copy; 2026 蔡存孝 (Roy Tsay). Built for GitHub Pages.</p>
+            <a href="#top" class="inline-flex items-center gap-1 hover:text-navy dark:hover:text-sky-400 transition-colors no-print">
+                <span>回到頂端</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"></path>
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <!-- ==================== Interactive Scripts ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const sunIcon = document.getElementById('sun-icon');
+            const moonIcon = document.getElementById('moon-icon');
+            const printBtn = document.getElementById('print-btn');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            /**
+             * Update sun/moon icon visibility based on current theme
+             */
+            function updateThemeIcons() {
+                if (htmlEl.classList.contains('dark')) {
+                    sunIcon.classList.remove('hidden');
+                    moonIcon.classList.add('hidden');
+                } else {
+                    sunIcon.classList.add('hidden');
+                    moonIcon.classList.remove('hidden');
+                }
+            }
+
+            // Initialize icons on load
+            updateThemeIcons();
+
+            // Toggle dark/light mode and persist in localStorage
+            themeToggleBtn.addEventListener('click', () => {
+                try {
+                    htmlEl.classList.toggle('dark');
+                    const isDark = htmlEl.classList.contains('dark');
+                    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                    updateThemeIcons();
+                } catch (e) {
+                    console.error('Failed to save theme preference:', e);
+                }
+            });
+
+            // Trigger browser print dialog for clean PDF export
+            printBtn.addEventListener('click', () => {
+                window.print();
+            });
+
+            // Toggle mobile navigation menu
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Auto-close mobile menu when a link is clicked
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
